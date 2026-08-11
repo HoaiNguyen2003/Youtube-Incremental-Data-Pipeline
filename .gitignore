@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.env
+
+# Databases
+*.db
+!youtube_data.db
+*.db-journal
+*.duckdb
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Log & Plans
+logs/
+*.log
+plan.md
+scratch/
