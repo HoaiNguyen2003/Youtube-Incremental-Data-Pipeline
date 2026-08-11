@@ -4,7 +4,7 @@ Hệ thống Data Ingestion Pipeline thu thập và phân tích số liệu hi�
 
 ---
 
-## 🏗️ 1. Kiến trúc hệ thống (Data Flow & Architecture)
+## 1. Kiến trúc hệ thống (Data Flow & Architecture)
 
 Luồng đi của dữ liệu từ nguồn cấp đến giao diện người dùng:
 
@@ -42,7 +42,7 @@ graph TD
 
 ---
 
-## 🛠️ 2. Công nghệ sử dụng & Vai trò
+## 2. Công nghệ sử dụng & Vai trò
 
 *   **YouTube Data API v3:** API chính thức để lấy thông tin tổng quan của kênh (subscribers, views, video count) và metadata của video.
 *   **yt-dlp:** Thư viện bổ trợ dùng để trích xuất phụ đề (transcripts) và số lượt dislike của video.
@@ -52,7 +52,7 @@ graph TD
 
 ---
 
-## ⚡ 3. Điểm nhấn kỹ thuật (Technical Highlights)
+## 3. Điểm nhấn kỹ thuật (Technical Highlights)
 
 *   **Cào dữ liệu gia tăng (Incremental Ingestion):** Tích hợp chế độ cào gia tăng (Incremental Mode). Khi chạy update, pipeline quét danh sách video mới nhất, đối chiếu khóa chính trong DuckDB và tự động dừng quét (`break`) ngay khi gặp video đã tồn tại. Điều này giúp tối ưu 95% thời gian chạy và tiết kiệm tối đa hạn mức gọi API (Quota API).
 *   **Xử lý phụ đề thông minh:** Tự động tải, làm sạch phụ đề video phục vụ cho các bài toán phân tích từ khóa hoặc nạp dữ liệu cho chatbot RAG.
@@ -60,7 +60,7 @@ graph TD
 
 ---
 
-## 🚀 4. Hướng dẫn chạy dự án (Local Setup)
+## 4. Hướng dẫn chạy dự án (Local Setup)
 
 ### Bước 1: Thiết lập môi trường ảo & Cài đặt thư viện
 ```bash
@@ -94,7 +94,7 @@ Truy cập tài liệu API Swagger tại địa chỉ: `http://localhost:8000/do
 
 ---
 
-## 🌐 5. Phương án triển khai Production
+## 5. Phương án triển khai Production
 
 *   **Front-end Dashboard:** Deploy trực tiếp lên **Streamlit Community Cloud** (miễn phí), đọc database DuckDB tĩnh (`youtube_data.db`) được đẩy kèm lên repo.
 *   **Backend API:** Host miễn phí service FastAPI trên **Render.com** (Free tier Web Service) hoặc **Hugging Face Spaces** để cung cấp URL API trực tuyến.
